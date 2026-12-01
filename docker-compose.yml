@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: registry.cn-hangzhou.aliyuncs.com/liy36/mysql:8.4.10
+    container_name: mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: Passw0rd
+      MYSQL_DATABASE: lex
+      TZ: Asia/Shanghai
+    ports:
+      - "0.0.0.0:3306:3306"
+    volumes:
+      - ./data:/var/lib/mysql
+      - ./conf.d:/etc/mysql/conf.d
+      - ./init:/docker-entrypoint-initdb.d
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --max_connections=200
+      - --default-storage-engine=INNODB
+      - --default-time-zone=+08:00
